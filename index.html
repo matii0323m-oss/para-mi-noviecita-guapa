@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Feliz cumplemes 37 ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #ff9a9e,
+                #fad0c4,
+                #ffd1dc
+            );
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        
+
+        .contenedor-corazones {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .corazon-caida {
+            position: absolute;
+            top: -50px;
+            color: #ff2f68;
+            animation: caer linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        
+
+        .portada {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .contenido-portada {
+            width: 100%;
+            max-width: 900px;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(120, 0, 40, 0.2);
+            animation: aparecer 1.5s ease;
+        }
+
+        .corazon-principal {
+            font-size: 90px;
+            animation: latido 1s infinite;
+        }
+
+        .portada h1 {
+            margin-top: 20px;
+            font-size: clamp(38px, 7vw, 75px);
+            line-height: 1.1;
+        }
+
+        .portada h2 {
+            margin-top: 15px;
+            font-size: clamp(22px, 4vw, 38px);
+            font-weight: normal;
+        }
+
+        .portada p {
+            max-width: 700px;
+            margin: 25px auto;
+            font-size: clamp(17px, 2.5vw, 23px);
+            line-height: 1.7;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background-color: #ffffff;
+            color: #ff416c;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .boton:hover {
+            transform: scale(1.08);
+            background-color: #ffe5ed;
+        }
+
+        
+
+        .seccion-contador {
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .seccion-contador h2 {
+            margin-bottom: 35px;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .contador {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .caja-contador {
+            min-width: 170px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.22);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(120, 0, 40, 0.18);
+        }
+
+        .numero {
+            display: block;
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .texto-contador {
+            display: block;
+            margin-top: 8px;
+            font-size: 21px;
+        }
+
+        
+
+        .recuerdos {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .recuerdos > h2 {
+            margin-bottom: 50px;
+            text-align: center;
+            font-size: clamp(32px, 5vw, 50px);
+        }
+
+        .recuerdo {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            margin-bottom: 80px;
+            padding: 35px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(120, 0, 40, 0.18);
+        }
+
+        .recuerdo.invertido {
+            flex-direction: row-reverse;
+        }
+
+        .foto {
+            width: 50%;
+        }
+
+        .foto img {
+            display: block;
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 25px rgba(90, 0, 30, 0.2);
+            transition: transform 0.4s;
+        }
+
+        .foto img:hover {
+            transform: scale(1.03);
+        }
+
+        .mensaje {
+            width: 50%;
+        }
+
+        .mensaje h3 {
+            margin-bottom: 20px;
+            font-size: clamp(27px, 4vw, 40px);
+        }
+
+        .mensaje p {
+            font-size: clamp(17px, 2vw, 21px);
+            line-height: 1.8;
+        }
+
+        
+
+        .final {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .carta-final {
+            width: 100%;
+            max-width: 800px;
+            padding: 50px 35px;
+            background-color: rgba(255, 255, 255, 0.22);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(120, 0, 40, 0.2);
+        }
+
+        .carta-final h2 {
+            margin-bottom: 25px;
+            font-size: clamp(38px, 7vw, 70px);
+        }
+
+        .carta-final p {
+            font-size: clamp(18px, 2.5vw, 23px);
+            line-height: 1.8;
+        }
+
+        .firma {
+            margin-top: 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        @keyframes latido {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+
+        @media (max-width: 900px) {
+            .recuerdo,
+            .recuerdo.invertido {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .foto,
+            .mensaje {
+                width: 100%;
+            }
+
+            .mensaje {
+                text-align: center;
+            }
+
+            .foto img {
+                height: 380px;
+            }
+        }
+
+        
+
+        @media (max-width: 600px) {
+            .contenido-portada {
+                padding: 40px 20px;
+                border-radius: 22px;
+            }
+
+            .corazon-principal {
+                font-size: 70px;
+            }
+
+            .boton {
+                width: 100%;
+                padding: 14px 20px;
+                font-size: 17px;
+            }
+
+            .seccion-contador {
+                padding: 55px 15px;
+            }
+
+            .contador {
+                gap: 15px;
+            }
+
+            .caja-contador {
+                min-width: 130px;
+                padding: 22px 15px;
+            }
+
+            .numero {
+                font-size: 45px;
+            }
+
+            .texto-contador {
+                font-size: 18px;
+            }
+
+            .recuerdos {
+                padding: 45px 15px;
+            }
+
+            .recuerdo {
+                margin-bottom: 45px;
+                padding: 20px;
+                border-radius: 22px;
+            }
+
+            .foto img {
+                height: 300px;
+                border-radius: 18px;
+            }
+
+            .mensaje p {
+                line-height: 1.7;
+            }
+
+            .carta-final {
+                padding: 40px 22px;
+            }
+        }
+
+        /* Celulares pequeños */
+
+        @media (max-width: 380px) {
+            .foto img {
+                height: 250px;
+            }
+
+            .caja-contador {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div
+        class="contenedor-corazones"
+        id="contenedorCorazones"
+    ></div>
+
+    <section class="portada">
+        <div class="contenido-portada">
+
+            <div class="corazon-principal">❤️</div>
+
+            <h1>¡Feliz cumplemes número 37!</h1>
+
+            <h2>Para el amor de mi vida</h2>
+
+            <p>
+               Un dia como hoy hace 37 meses 
+               ,meses llenos de amor,recuerdos,risas y momentos inolvidables
+               ,nuestra historia de amor comenzo.Gracias por hacer de mi vida mucho mas bonita :D
+            </p>
+
+            <a href="#contador" class="boton">
+                Comencemos este recorrido 💕
+            </a>
+
+        </div>
+    </section>
+
+    <section class="seccion-contador" id="contador">
+
+        <h2>Nuestro tiempo juntos y el tiempo que paso desde que 
+            nuestros caminos se cruzaron ❤️</h2>
+
+        <div class="contador">
+
+            <div class="caja-contador">
+                <span class="numero">37</span>
+                <span class="texto-contador">Meses</span>
+            </div>
+
+            <div class="caja-contador">
+                <span class="numero">0</span>
+                <span class="texto-contador">Días</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <main class="recuerdos">
+
+        <h2>Nuestra historia 💗</h2>
+
+        <section class="recuerdo">
+
+            <div class="foto">
+                <img
+                    src="imagenes/foto1.jpg"
+                    alt="Fotito de nosotros :3"
+                >
+            </div>
+
+            <div class="mensaje">
+                <h3>Desde que llegaste ❤️</h3>
+
+                <p>
+                    Desde que llegaste a mi vida, todo cambió para
+                    mejor. Gracias por cada sonrisa, cada abrazo y
+                    cada momento que hemos compartido. Eres la
+                    persona que hace especiales todos mis días 
+                    y como el sol brilla con demasiada intensidad.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="recuerdo invertido">
+
+            <div class="foto">
+                <img
+                    src="imagenes/foto2.jpg"
+                    alt="Nuestro recuerdo especial"
+                >
+            </div>
+
+            <div class="mensaje">
+                <h3>Mi lugar seguro 🥰</h3>
+
+                <p>
+                    Contigo pude conocer lo que es el amor ,no hay mejor moemtno apra mi que el dia que nos conocimos,ademas del dia que lo nuestro comenzo recuerdo que estaba muy timido 
+                    ,hasta el dia de hoy lo soy ,es que tu me pones nervioso con tus bonitos y lindos ojitos 
+                </p>
+            </div>
+
+        </section>
+
+        <section class="recuerdo">
+
+            <div class="foto">
+                <img
+                    src="imagenes/foto3.jpg"
+                    alt="Foto celebrando nuestro amor"
+                >
+            </div>
+
+            <div class="mensaje">
+                <h3>37 meses a tu lado 💕</h3>
+
+                <p>
+                    Hoy celebramos nuestro cumplemes número 37 y solo
+                    puedo agradecer por todo lo que hemos vivido juntos.
+                    Espero seguir creando muchos mas recuerdos a tu lado durante muchisimooo tiempo mas .Te amo con todo mi corazon.💕
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <section class="final">
+
+        <div class="carta-final">
+
+            <div class="corazon-principal">❤️</div>
+
+            <h2>Te amo</h2>
+
+            <p>
+                Gracias por estos maravillosos 37 meses juntos.
+                No puedo estar mas feliz de lo que estoy ahora ,sabiendo que en mis 18 años estoy y sigo con la chica que llego a mi vida y se convirtio en la chica mas maravillosa que pude haber conocido y que desde mis 15 añitos se volvio la chica mas importante de mi vida.
+                Te amo mi Milagros ,mi niñita💕
+                <br><br>
+                Siempre estaré agradecido por tenerte en mi vida.
+            </p>
+
+            <p class="firma">
+                Con mucho amor, Mati ❤️
+                Para Milagros
+            </p>
+
+        </div>
+
+    </section>
+
+    <script>
+        const contenedorCorazones = document.getElementById(
+            "contenedorCorazones"
+        );
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+
+            corazon.classList.add("corazon-caida");
+            corazon.innerHTML = "❤";
+
+            corazon.style.left = Math.random() * 100 + "vw";
+
+            corazon.style.fontSize =
+                Math.random() * 20 + 15 + "px";
+
+            corazon.style.animationDuration =
+                Math.random() * 3 + 4 + "s";
+
+            contenedorCorazones.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 7000);
+        }
+
+        setInterval(crearCorazon, 350);
+    </script>
+
+</body>
+</html>
